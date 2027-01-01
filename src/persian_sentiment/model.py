@@ -18,7 +18,7 @@ DEFAULT_MODEL_PATH = Path(__file__).resolve().parents[2] / "models" / "sentiment
 def build_pipeline() -> Pipeline:
     return Pipeline([
         ("tfidf", TfidfVectorizer(preprocessor=normalize, ngram_range=(1, 2), min_df=1)),
-        ("clf", LogisticRegression(max_iter=1000, alpha=0.1)),
+        ("clf", LogisticRegression(max_iter=1000, alpha=0.1, class_weight="balanced")),
     ])
 
 
