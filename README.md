@@ -47,26 +47,30 @@ python scripts/train.py data/real.csv # train + evaluate on real data
 
 ### Real data (DeepSentiPers)
 
-Downloaded with `scripts/prepare_data.py`: 5,561 raw rows, 5,354 clean rows
-after dropping empty and duplicate texts (2,542 positive / 2,276 neutral /
-536 negative). Trained on 4,015 sentences, evaluated on a held-out stratified
-test set of 1,339. Because the classes are imbalanced, the model uses
-`class_weight="balanced"`:
+Downloaded with `scripts/prepare_data.py` from the balanced (augmented)
+DeepSentiPers split: 7,023 raw rows, 6,342 clean rows after dropping empty
+and duplicate texts (3,496 positive / 1,839 neutral / 1,007 negative). The
+balanced split roughly doubles the scarce negative examples versus the
+original split (536 -> 1,007), which raised accuracy from 0.703 to 0.727 and
+macro F1 from 0.61 to 0.68 on held-out data. Trained on 4,756 sentences,
+evaluated on a held-out stratified test set of 1,586, with
+`class_weight="balanced"` for the remaining imbalance:
 
 | Metric | Value |
 | :--- | :--- |
-| Accuracy | **0.703** |
-| Macro F1 | 0.61 |
+| Accuracy | **0.727** |
+| Macro F1 | 0.68 |
 
 ```
               precision    recall  f1-score   support
-    negative       0.42      0.34      0.38       134
-     neutral       0.71      0.70      0.71       569
-    positive       0.74      0.78      0.76       636
+    negative       0.55      0.58      0.57       252
+     neutral       0.68      0.64      0.66       460
+    positive       0.80      0.81      0.81       874
 ```
 
-The negative class is the weak spot (only 536 examples, recall 0.34);
-more negative examples and a Persian transformer are the next steps.
+Negative recall improved from 0.34 to 0.58. Note the balanced split is
+augmented, so these numbers are not directly comparable to a purely
+human-written test set; a Persian transformer is the next step.
 
 ### Sample data
 

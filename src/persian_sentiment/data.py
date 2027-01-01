@@ -10,9 +10,11 @@ writes the cleaned `data/real.csv` locally (gitignored).
 import pandas as pd
 
 # Pinned to a specific commit so the download is reproducible.
+# The balanced (augmented) split is used: it roughly doubles the scarce
+# negative examples (536 -> 1,007 after cleaning) versus original.csv.
 DEEPSENTIPERS_ORIGINAL_URL = (
     "https://raw.githubusercontent.com/JoyeBright/DeepSentiPers/"
-    "b0bbc5fa470fabf500dc0af6dddb454247749f7c/Dataset/original.csv"
+    "b0bbc5fa470fabf500dc0af6dddb454247749f7c/Dataset/balanced.csv"
 )
 
 _TEXT_HINTS = ("text", "sentence", "comment", "review", "content")
